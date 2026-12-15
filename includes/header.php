@@ -28,15 +28,15 @@ $nav = ['about.php' => 'About us', 'services.php' => 'Services', 'industries.php
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="util"><div class="wrap">
-  <a href="services.php">For employers</a><a href="careers.php">For job seekers</a><span><?= e($cfg['office']) ?></span>
+  <a href="careers.php">For job seekers</a><a href="services.php">For employers</a><span><?= e($cfg['office']) ?></span>
 </div></div>
 <header class="site"><div class="wrap">
-  <a class="logo" href="./"><img src="assets/img/logo-no-tagline-colour.svg" alt="Time ST Advisory, home" width="230" height="27"></a>
+  <a class="logo" href="./"><img src="assets/img/logo-no-tagline-on-dark.svg" alt="Time ST Advisory, home" width="230" height="27"></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     <ul>
     <?php foreach ($nav as $file => $label): ?>
-      <li><a href="<?= $file ?>"<?= $here === $file ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+      <li><a href="<?= $file ?>"<?= $here === $file ? ' aria-current="page"' : '' ?>><?= $label ?><?php if ($file === 'services.php'): ?><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><?php endif ?></a>
       <?php if ($file === 'services.php'): ?><ul class="drop"><?php foreach ($services as $s): ?><li><a href="services.php#<?= $s[0] ?>"><?= $s[1] ?></a></li><?php endforeach ?></ul><?php endif ?></li>
     <?php endforeach ?>
     </ul>

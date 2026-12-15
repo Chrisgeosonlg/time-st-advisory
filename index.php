@@ -1,14 +1,18 @@
 <?php $title = 'Time ST Advisory | HR support in Dar es Salaam'; $description = 'Recruitment support, payroll administration, onboarding, leave, performance management and monthly HR reports for organisations in Dar es Salaam, Tanzania.';
 require 'includes/header.php'; ?>
-<section class="hero">
-  <div class="wrap top"><div><h1>People hold your organisation together.</h1><p>We help you hire, pay, support and manage them well.</p></div><?= arch('build') ?></div>
-  <div class="doors"><div class="wrap">
-    <div class="hire"><h2>Looking for HR support?</h2><p>Tell us about your team and the help you need.</p><a class="btn" href="contact.php">Request a quote</a></div>
-    <div class="seek"><h2>Looking for work?</h2><?php require 'includes/search.php' ?></div>
+<?php $photo = 'assets/img/hero.jpg'; // Add a photo with this name and it replaces the arch ?>
+<section class="hero<?= is_file($photo) ? ' has-photo' : '' ?>">
+  <?php if (is_file($photo)): ?><img class="photo" src="<?= $photo ?>" alt=""><?php else: echo arch('build'); endif ?>
+  <div class="wrap"><div class="card">
+    <h1>Looking for a job?</h1><p>Search the roles we are recruiting for and find your match.</p>
+    <?php require 'includes/search.php' ?>
+    <h2>Looking to hire?</h2><p>We help you hire, pay, support and manage your people well.</p>
+    <a class="btn" href="contact.php">Request a quote</a>
+    <div class="popular"><span>Popular links</span><ul><li><a href="services.php">HR services</a></li><li><a href="industries.php">Industries</a></li><li><a href="careers.php#vacancies">All vacancies</a></li><li><a href="about.php">About us</a></li></ul></div>
   </div></div>
 </section>
-<section class="pad"><div class="wrap split"><h2>We bridge the gap between business goals and the people who deliver them.</h2>
-<div><p class="lead">Time ST Advisory is built on about eight years of professional HR experience, gained in oil and gas, construction and banking.</p><p>Managing people well takes more than policies and procedures. It takes sound judgement, confidentiality and a practical understanding of your business.</p><p><a class="link" href="about.php">More about us</a></p></div></div></section>
+<section class="pad"><div class="wrap split"><h2>People hold your organisation together.</h2>
+<div><p class="lead">Time ST Advisory is built on about eight years of professional HR experience, gained in oil and gas, construction and banking.</p><p>We bridge the gap between business goals and the people who deliver them, with sound judgement, confidentiality and a practical understanding of your business.</p><p><a class="link" href="about.php">More about us</a></p></div></div></section>
 <section class="pad sand"><div class="wrap"><h2>HR support from hiring to reporting</h2>
 <ul class="services"><?php foreach ($services as $s): ?><li><a href="services.php#<?= $s[0] ?>"><h3><?= $s[1] ?></h3><p><?= $s[2] ?></p></a></li><?php endforeach ?></ul></div></section>
 <?php require 'includes/principles.php' ?>
