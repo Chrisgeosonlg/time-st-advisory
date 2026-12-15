@@ -18,7 +18,7 @@ require 'includes/header.php'; ?>
   <h2 class="mid">What you can expect from us</h2>
   <ul class="facts"><?php foreach ([
     ['About 8 years', 'Professional HR experience'],
-    ['3 industries', 'Oil and gas, construction and banking'],
+    ['3 industries', 'Our experience: oil and gas, construction and banking'],
     ['6 services', 'From recruitment to reporting'],
     ['Every month', 'An HR report for your management'],
     ['Confidential', 'Employee and company matters handled with discretion'],
@@ -27,5 +27,5 @@ require 'includes/header.php'; ?>
 </div></section>
 <section class="pad sand"><div class="wrap"><h2 class="mid">HR support from hiring to reporting</h2><?php require 'includes/service-cards.php' ?></div></section>
 <?php require 'includes/principles.php' ?>
-<section class="pad"><div class="wrap"><h2>Industries we know</h2><div class="sectors"><?php foreach ($sectors as $s): ?><a href="industries.php#<?= $s[0] ?>"><img src="assets/img/<?= $s[0] ?>.jpg" alt="" loading="lazy"><h3><?= $s[1] ?></h3></a><?php endforeach ?></div></div></section>
+<section class="pad"><div class="wrap"><h2 class="mid">Industries we support</h2><p class="lead mid">From mining and agriculture to tourism and banking, every industry manages people differently. We shape our HR support around how yours works.</p><?php require 'includes/sector-cards.php' ?></div></section>
 <?php require 'includes/cta.php'; require 'includes/footer.php';

@@ -36,7 +36,7 @@ $nav = ['about.php' => 'About us', 'services.php' => 'Services', 'industries.php
   <nav id="nav" aria-label="Main">
     <ul>
     <?php foreach ($nav as $file => $label): ?>
-      <li><a href="<?= $file ?>"<?= $here === $file || ($file === 'services.php' && isset($slug)) ? ' aria-current="page"' : '' ?>><?= $label ?><?php if ($file === 'services.php'): ?><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><?php endif ?></a>
+      <li><a href="<?= $file ?>"<?= $here === $file || ($file === 'services.php' && isset($slug)) || ($file === 'industries.php' && isset($industry)) ? ' aria-current="page"' : '' ?>><?= $label ?><?php if ($file === 'services.php'): ?><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><?php endif ?></a>
       <?php if ($file === 'services.php'): ?><ul class="drop"><?php foreach ($services as $s): ?><li><a href="<?= $s[0] ?>.php"><?= $s[1] ?></a></li><?php endforeach ?></ul><?php endif ?></li>
     <?php endforeach ?>
     </ul>
