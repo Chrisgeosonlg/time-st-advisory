@@ -25,6 +25,7 @@ $social = [
   <div class="foot-end"><p>© <?= date('Y') ?> Time ST Advisory</p><a href="privacy.php">Privacy</a><button class="cookie-settings" type="button" hidden>Cookie settings</button>
     <?php if (array_filter(array_intersect_key($cfg, $social))): ?><ul class="social"><?php foreach ($social as $k => [$name, $icon]): if ($cfg[$k]): ?><li><a href="<?= e($cfg[$k]) ?>" aria-label="Time ST Advisory on <?= $name ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><?= $icon ?></svg></a></li><?php endif; endforeach ?></ul><?php endif ?></div>
 </div></footer>
+<?php require __DIR__ . '/chat.php' ?>
 <script>
 const b=document.querySelector('.menu'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});

@@ -191,7 +191,7 @@ p.mid{max-width:48rem;margin:1rem auto 0}
 #vacancies{scroll-margin-top:5rem}
 
 /* Footer */
-.site-foot{background:var(--ink);color:#fff;padding-block:clamp(3rem,5vw,4.5rem) 2rem}
+.site-foot{background:var(--ink);color:#fff;padding-block:clamp(3rem,5vw,4.5rem) 6.5rem}
 .site-foot a{text-decoration:none}
 .site-foot a:hover{text-decoration:underline}
 .foot-top{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem}
@@ -215,6 +215,31 @@ p.mid{max-width:48rem;margin:1rem auto 0}
 .consent h2:focus{outline:0}
 .consent p{margin-top:.4rem;font-size:1rem}
 .choice{display:flex;gap:.75rem;flex:none}
+.chat[hidden],.chat [hidden]{display:none}
+.chat svg{width:1.75rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.chat button{font:inherit;cursor:pointer}
+.chat-open{position:fixed;z-index:25;right:1.5rem;bottom:1.5rem;display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;border:3px solid #fff;background:var(--gold);color:var(--ink);box-shadow:0 6px 24px #4a2b2059}
+.chat-open:hover{background:#F4B948}
+.chat-open:focus-visible{outline-color:var(--ink)}
+.chat-box{position:fixed;z-index:26;right:1.5rem;bottom:6.5rem;width:24rem;height:min(34rem,calc(100dvh - 8rem));display:flex;flex-direction:column;background:#fff;border-radius:1.5rem;overflow:hidden;box-shadow:0 16px 56px #4a2b2066}
+.chat-box:focus{outline:0}
+.chat-box header{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--ink);color:#fff;padding:1.1rem 1.1rem 1.1rem 1.4rem}
+.chat-box h2{font-size:1.15rem}
+.chat-box header p{font-size:.9rem}
+.chat-close{background:none;border:0;color:inherit;padding:.5rem;border-radius:50%}
+.chat-close:hover{background:#ffffff26}
+.chat-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1.25rem;display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;font-size:1rem;line-height:1.5}
+.chat-log:focus-visible{outline-offset:-3px}
+.msg{max-width:88%;background:var(--sand);border-radius:1.1rem;padding:.8rem 1.1rem;overflow-wrap:anywhere}
+.msg.mine{align-self:flex-end;background:var(--ink);color:#fff}
+.go{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.5rem}
+.go a{font-weight:500;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.25em}
+.asks{display:flex;flex-wrap:wrap;gap:.5rem}
+.asks button{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--pill);padding:.45rem 1rem}
+.asks button:hover{background:var(--sand)}
+.chat form{display:flex;gap:.6rem;padding:.9rem;border-top:1px solid var(--line)}
+.chat input{margin:0;flex:1;min-width:0;border-color:var(--ink)}
+.chat form button{flex:none;display:grid;place-items:center;width:3.1rem;border:0;border-radius:50%;background:var(--ink);color:#fff}
 .social{display:flex;gap:.75rem;margin-left:auto}
 .social a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff}
 .social a:hover{background:var(--gold)}
@@ -274,6 +299,8 @@ address{font-style:normal}
   .facts{gap:1rem}
   .sectors{--n:2;--gap:1rem}
   .insights{--n:1}
+  .chat-open{right:1rem;bottom:1rem}
+  .chat-box{right:.75rem;left:.75rem;bottom:5.75rem;width:auto;height:min(34rem,calc(100dvh - 6.75rem))}
   .consent{left:.75rem;right:.75rem;bottom:.75rem;padding:1.25rem}
   .choice .btn{flex:1}
   .foot-top{grid-template-columns:1fr;gap:2rem}
@@ -286,3 +313,6 @@ address{font-style:normal}
   .facts li{padding:1.4rem 1.5rem 1.6rem}
   .principles h3{font-size:1.1rem}
 }
+
+/* The cookie banner has priority where the two would overlap */
+@media(max-width:78rem){.consent:not([hidden])~.chat{display:none}}

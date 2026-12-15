@@ -6,6 +6,7 @@ return [
   'email'      => null,    // also receives the contact form
   'mail_from'  => null,    // an address on the website's own domain, e.g. 'website@...'
   'office'     => 'Dar es Salaam, Tanzania',
+  'whatsapp'   => null,    // number with country code, e.g. '255...'; adds a WhatsApp link to the chat
   'linkedin'   => null,    // full page addresses, e.g. 'https://www.linkedin.com/company/...'; each one shows its icon in the footer
   'instagram'  => null,
   'facebook'   => null,
