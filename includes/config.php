@@ -1,0 +1,10 @@
+<?php
+// Site details. Replace null when the customer sends the real value; null values show as "To be added".
+return [
+  'live'       => false,   // true = allow search engines to list the site
+  'phone'      => null,    // e.g. '+255 ...'
+  'email'      => null,    // also receives the contact form
+  'mail_from'  => null,    // an address on the website's own domain, e.g. 'website@...'
+  'office'     => 'Dar es Salaam, Tanzania',
+  'portal_url' => null,    // recruitment portal link, turns on the portal button on the Careers page
+];

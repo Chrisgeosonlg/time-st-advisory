@@ -1,0 +1,46 @@
+<?php
+$cfg = require __DIR__ . '/config.php';
+require __DIR__ . '/data.php';
+function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
+// The Keystone arch, inline so its stones can be styled and animated
+function arch($class = '') {
+  $svg = file_get_contents(__DIR__ . '/../assets/img/arch.svg');
+  return str_replace('<svg ', '<svg class="arch ' . e($class) . '" aria-hidden="true" ', $svg);
+}
+$here = basename($_SERVER['SCRIPT_NAME']);
+$nav = ['about.php' => 'About us', 'services.php' => 'Services', 'industries.php' => 'Industries', 'careers.php' => 'Careers', 'contact.php' => 'Contact'];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($title) ?></title>
+<meta name="description" content="<?= e($description) ?>">
+<?php if (!$cfg['live']): ?><meta name="robots" content="noindex"><?php endif ?>
+<meta property="og:title" content="<?= e($title) ?>">
+<meta property="og:description" content="<?= e($description) ?>">
+<meta name="theme-color" content="#4A2B20">
+<link rel="icon" href="assets/img/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/app-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=<?= filemtime(__DIR__ . '/../assets/style.css') ?>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="util"><div class="wrap">
+  <a href="services.php">For employers</a><a href="careers.php">For job seekers</a><span><?= e($cfg['office']) ?></span>
+</div></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./"><img src="assets/img/logo-no-tagline-colour.svg" alt="Time ST Advisory, home" width="230" height="27"></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <ul>
+    <?php foreach ($nav as $file => $label): ?>
+      <li><a href="<?= $file ?>"<?= $here === $file ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+      <?php if ($file === 'services.php'): ?><ul class="drop"><?php foreach ($services as $s): ?><li><a href="services.php#<?= $s[0] ?>"><?= $s[1] ?></a></li><?php endforeach ?></ul><?php endif ?></li>
+    <?php endforeach ?>
+    </ul>
+    <a class="btn" href="contact.php">Request a quote</a>
+  </nav>
+</div></header>
+<main id="main">

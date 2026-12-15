@@ -1,0 +1,17 @@
+<?php $title = 'Careers | Time ST Advisory'; $description = 'Search current vacancies from Time ST Advisory and prepare your application.';
+require 'includes/header.php';
+$text = fn($k) => is_string($_GET[$k] ?? null) ? mb_substr(trim($_GET[$k]), 0, 80) : '';
+$q = $text('q'); $where = $text('where');
+$all = array_filter(require 'includes/jobs.php', fn($j) => empty($j['closes']) || $j['closes'] >= date('Y-m-d'));
+$jobs = array_filter($all, fn($j) => ($q === '' || mb_stripos($j['title'] . ' ' . ($j['summary'] ?? ''), $q) !== false) && ($where === '' || mb_stripos($j['location'], $where) !== false));
+?>
+<section class="head careers"><div class="wrap"><h1>Find your next role</h1><p>Search the vacancies we are recruiting for.</p><?php require 'includes/search.php' ?>
+<?php if ($cfg['portal_url']): ?><a class="link" href="<?= e($cfg['portal_url']) ?>">Open the recruitment portal</a><?php endif ?></div></section>
+<section class="pad" id="vacancies"><div class="wrap split"><h2>Vacancies</h2><div>
+<?php if ($jobs): ?><ul class="jobs"><?php foreach ($jobs as $j): ?><li><h3><?= e($j['title']) ?></h3><p><?= e($j['location']) ?><?= empty($j['type']) ? '' : ', ' . e($j['type']) ?><?= empty($j['closes']) ? '' : '. Closes ' . e(date('j F Y', strtotime($j['closes']))) ?></p><?php if (!empty($j['summary'])): ?><p><?= e($j['summary']) ?></p><?php endif ?><?php if (!empty($j['url'])): ?><a class="link" href="<?= e($j['url']) ?>">View and apply</a><?php endif ?></li><?php endforeach ?></ul>
+<?php elseif ($all): ?><p class="lead">No vacancies match your search.</p><p>Try a shorter keyword or clear the location.</p><a class="link" href="careers.php#vacancies">Show all vacancies</a>
+<?php else: ?><p class="lead">There are no open vacancies right now.</p><p>New roles will be listed here. Our online recruitment portal is coming soon, and you will be able to apply through it.</p><?php endif ?>
+</div></div></section>
+<section class="pad sand"><div class="wrap split"><h2>Get ready to apply</h2><ul class="ticks"><li><h3>Update your CV</h3><p>Put your most recent work first, with dates and your main responsibilities.</p></li><li><h3>Gather your certificates</h3><p>Keep clear copies of your academic and professional certificates together.</p></li><li><h3>Speak to your referees</h3><p>Ask their permission and check that their phone numbers and emails are current.</p></li></ul></div></section>
+<section class="cta"><div class="wrap"><h2>Hiring for your organisation?</h2><div class="actions"><a class="btn" href="contact.php?service=recruitment-support">Request a quote</a></div></div></section>
+<?php require 'includes/footer.php';
