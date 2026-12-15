@@ -14,6 +14,7 @@ Then open http://127.0.0.1:8099
 
 - `includes/config.php`: phone, email, office, social links, portal link and the search engine setting
 - `includes/data.php`: services and industries text
+- `includes/values.php`: the five values and their drawings
 - `about.php`: the "Who we are" page. Its timeline has no dates yet; add years to the step titles once the customer gives them
 - `privacy.php`: privacy page; update it if the website starts storing data or using new cookies
 - `includes/chat.php`, `assets/chat.js`: chat assistant with ready answers (edit the words and replies in `chat.php`)

@@ -9,7 +9,7 @@ $icon = array_column($services, 4, 0); ?>
     <div class="popular"><span>Popular links</span><ul><li><a href="#why">Why us?</a></li><li><a href="services.php">HR services</a></li><li><a href="industries.php">Industries</a></li></ul></div>
   </div></div>
 </section>
-<section class="pad" id="story"><div class="wrap">
+<section class="pad flush" id="story"><div class="wrap">
   <nav class="jump" aria-label="On this page"><ul><li><a href="#story-title">Our story</a></li><li><a href="#values">Values</a></li><li><a href="#work">What we do</a></li><li><a href="contact.php">Contact us</a></li></ul></nav>
   <ul class="figures"><?php foreach ([
     ['About 8 years', 'Professional HR experience', 'Practical knowledge gained by handling real workplace matters.'],
@@ -28,7 +28,7 @@ $icon = array_column($services, 4, 0); ?>
     ['Today', 'We support employers with recruitment, onboarding, payroll, leave, performance and monthly HR reports.'],
   ] as [$head, $text]): ?><li><h3><?= $head ?></h3><p><?= $text ?></p></li><?php endforeach ?></ol></div>
 </div></section>
-<?php $principles_title = 'Our values'; require 'includes/principles.php' ?>
+<?php require 'includes/values.php' ?>
 <section class="pad sand" id="work"><div class="wrap"><h2>People. Performance. Progress</h2>
   <p class="lead after">Effective HR is not just about managing employees. It is about building workplaces where people, businesses and organisations can thrive. Our services work towards that in three ways.</p>
   <ul class="ways"><?php foreach ([
