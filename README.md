@@ -47,3 +47,7 @@ https://www.pexels.com/photo/woman-in-green-blazer-smiling-while-talking-on-cell
 - `healthcare.jpg`: photo 29941468, https://www.pexels.com/photo/29941468/
 - `education.jpg`: photo 5905956, https://www.pexels.com/photo/5905956/
 - `retail.jpg`: photo 8475204, https://www.pexels.com/photo/8475204/
+- `tanzania-labour-survey.jpg`: photo 8637299, https://www.pexels.com/photo/8637299/
+- `mental-health-at-work.jpg`: photo 8549944, https://www.pexels.com/photo/8549944/
+- `working-hours-and-productivity.jpg`: photo 5244034, https://www.pexels.com/photo/5244034/
+- `skills-in-africa.jpg`: photo 17471222, https://www.pexels.com/photo/17471222/
