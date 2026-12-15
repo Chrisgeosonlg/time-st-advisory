@@ -1,6 +1,6 @@
 <?php
-// Automatic chat assistant. Each answer: words that trigger it, reply, links. assets/chat.js picks the best match.
-// Everything runs in the visitor's browser: nothing they type is sent or saved.
+// Career assistant. assets/chat.js holds the guided conversation and compares the answers with the open jobs on the portal.
+// $answers are for other questions: words that trigger each one, reply, links. Nothing the visitor types is sent.
 $person = ['contact.php' => 'Send us a message'] + ($cfg['whatsapp'] ? ['https://wa.me/' . preg_replace('/\D/', '', $cfg['whatsapp']) => 'Chat on WhatsApp'] : []) + ($cfg['phone'] ? ['tel:' . preg_replace('/[^+\d]/', '', $cfg['phone']) => 'Call us'] : []);
 $words = [
   'recruitment-support' => 'recruit, hire, hiring, find staff, find employees, candidates, need staff, need employees, need workers',
@@ -35,14 +35,22 @@ foreach ($services as $s) $answers[] = [$words[$s[0]] . ', ' . strtolower($s[1])
 foreach ($sectors as $s) $answers[] = [$places[$s[0]], "<strong>$s[1]</strong><br>$s[2]", ["$s[0].php" => 'Learn more']];
 $reply = function (array $a, string $attr) { ?><template <?= $attr ?>><p><?= $a[1] ?></p><?php if ($a[2]): ?><p class="go"><?php foreach ($a[2] as $link => $label): ?><a href="<?= e($link) ?>"><?= $label ?></a><?php endforeach ?></p><?php endif ?></template>
 <?php }; ?>
+<?php $data = [
+  'portal' => $cfg['portal_url'], 'openings' => $openings, 'regions' => require __DIR__ . '/regions.php', 'industries' => array_column($sectors, 1),
+  // The same job fields and types as in the portal's settings
+  'fields' => ['Accounting & Finance', 'Administration', 'Customer Service', 'Engineering', 'Health', 'Hospitality', 'Human Resources', 'IT & Software', 'Logistics & Transport', 'Marketing & Communications', 'NGO & Development', 'Sales', 'Other'],
+  'types' => ['Full-time', 'Part-time', 'Contract', 'Internship', 'Volunteer'],
+]; ?>
 <div class="chat" id="chat" hidden>
   <section class="chat-box" id="chat-box" role="dialog" aria-labelledby="chat-title" tabindex="-1" hidden>
-    <header><div><h2 id="chat-title">Ask Time ST Advisory</h2><p>Automatic assistant</p></div><button type="button" class="chat-close" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-    <div class="chat-log" role="log" tabindex="0" aria-label="Messages"><div class="msg"><p>Hello! I can answer common questions and point you to the right page. What do you need?</p></div>
-      <p class="asks"><?php foreach (['I need to hire', 'Help with payroll', 'I am looking for a job', 'How much does it cost?', 'Talk to a person'] as $ask): ?><button type="button"><?= $ask ?></button><?php endforeach ?></p></div>
-    <form><input type="text" aria-label="Your question" placeholder="Type your question" maxlength="200" autocomplete="off" enterkeyhint="send"><button aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+    <header><div><h2 id="chat-title">Career assistant</h2><p>Automatic, from Time ST Advisory</p></div><button type="button" class="chat-close" aria-label="Close career assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="chat-bar" hidden><button type="button" class="chat-back" hidden>Back</button><progress max="100" value="0" aria-label="Progress"></progress><span aria-hidden="true"></span></div>
+    <div class="chat-log" role="log" tabindex="0" aria-label="Messages"></div>
+    <form><input type="text" aria-label="Your reply" placeholder="Type your reply" maxlength="200" autocomplete="off" enterkeyhint="send"><button aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
   </section>
-  <button type="button" class="chat-open" aria-expanded="false" aria-controls="chat-box" aria-label="Open chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v12H8.5L4 20.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></button>
-  <?php foreach ($answers as $a) $reply($a, 'data-words="' . e($a[0]) . '"'); $reply(['', 'I do not have an answer for that. Send us a message and a person from our team will read it.', $person], 'data-none'); ?>
+  <button type="button" class="chat-open" aria-expanded="false" aria-controls="chat-box" aria-label="Open career assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v12H8.5L4 20.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></button>
+  <?php foreach ($answers as $a) $reply($a, 'data-words="' . e($a[0]) . '"'); $reply(['', 'I do not have an answer for that. Send us a message and a person from our team will read it.', $person], 'data-none');
+  $reply(['', 'Please read our <a href="privacy.php">Privacy page</a>. Do you agree to continue?', []], 'data-privacy'); ?>
 </div>
+<script type="application/json" id="chat-data"><?= json_encode($data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <script src="assets/chat.js" defer></script>

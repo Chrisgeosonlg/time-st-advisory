@@ -5,7 +5,7 @@ require 'includes/header.php'; ?>
 <li>The contact form asks for your name, email address and message. Your organisation, phone number and chosen service are optional.</li>
 <li>Your message is sent to us by email. The website itself does not keep a copy.</li>
 <li>We use your details to answer your request.</li>
-<li>The chat assistant gives ready answers inside your browser. What you type there is not sent to us or saved.</li></ul></div></div></section>
+<li>The career assistant works inside your browser. It reads the list of open jobs from our careers portal and compares it with your answers there. Your answers are not sent to us, and your browser forgets them when you close the tab.</li></ul></div></div></section>
 <?php if ($cfg['portal_url']): ?><section class="pad"><div class="wrap split"><h2>When you apply for a job</h2><div><p class="lead">Applications go through our careers portal, which keeps your profile, CV and certificates.</p><a class="link" href="<?= e($cfg['portal_url']) ?>/privacy">How the portal uses your details</a></div></div></section>
 <?php endif ?>
 <section class="pad sand"><div class="wrap split"><h2>When you browse</h2><div><ul class="points">
