@@ -158,6 +158,8 @@ dd{margin:0 0 1.5rem;font-size:1.2rem}
 .stars .off{fill:none;stroke:var(--gold);stroke-width:1.5}
 .from{margin-top:.9rem}
 .sample{font-weight:500;border:1.5px dashed;border-radius:var(--pill);padding:.5rem 1.2rem;display:inline-block}
+.sectors p{padding:0 1.3rem 1.1rem;font-size:1rem}
+.source{margin:1.5rem 0 1rem;font-size:1rem}
 p.mid{max-width:48rem;margin:1rem auto 0}
 .sector-head{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem 5rem;align-items:center}
 .sector-head img,.sector-head .pic{aspect-ratio:3/2;border-radius:1.75rem}
@@ -236,8 +238,11 @@ address{font-style:normal}
   .search,.facts,.enquiry{grid-template-columns:minmax(0,1fr)}
   .facts{gap:1rem}
   .sectors{--n:2;--gap:1rem}
+  .insights{--n:1}
   .sectors h3{font-size:1rem;padding:1rem .9rem .7rem}
   .more{font-size:.9rem;padding:0 .9rem 1rem}
+  .insights h3{font-size:1.2rem;padding:1.2rem 1.3rem .6rem}
+  .insights .more{font-size:1rem;padding:0 1.3rem 1.3rem}
   .services{--n:1;--gap:1rem}
   .service-head .icon{display:none}
   .facts li{padding:1.4rem 1.5rem 1.6rem}
