@@ -168,7 +168,7 @@ dd{margin:0 0 1.5rem;font-size:1.2rem}
 .why h3{font-size:1.5rem}
 .why li{display:flex;align-items:center;gap:1rem;margin-top:1.25rem;font-weight:500}
 .why .icon{flex:none;width:2rem;stroke-width:3.5}
-p.mid{max-width:48rem;margin:1rem auto 0}
+p.mid{text-wrap:balance;max-width:48rem;margin:1rem auto 0}
 .sector-head{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem 5rem;align-items:center}
 .sector-head img,.sector-head .pic{aspect-ratio:3/2;border-radius:1.75rem}
 .sector-head .pic{background:#E8D9C5}
@@ -189,6 +189,40 @@ p.mid{max-width:48rem;margin:1rem auto 0}
 .ticks li+li,.jobs li+li{margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid var(--line)}
 .ticks p,.jobs p{margin-top:.4rem}
 #vacancies{scroll-margin-top:5rem}
+
+/* Who we are */
+@media(min-width:48.01rem){.who .photo{width:100%;object-position:50% 30%}.who .card{width:min(100%,30rem)}}
+.who{min-height:min(40rem,calc(100svh - 7.5rem))}
+.jump{display:block!important}
+.jump ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 0}
+.jump li+li{border-left:1px solid var(--line)}
+.jump a:not(.btn){display:block;padding:.35rem 1.5rem;font-size:1rem;font-weight:500}
+.jump a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 2.5rem;margin-top:3rem}
+.figures strong{display:block;font-weight:500;font-size:clamp(1.6rem,2.5vw,2.15rem);line-height:1.2;letter-spacing:-.02em}
+.figures b{display:block;font-weight:500;margin:.35rem 0 .5rem}
+.story{margin-top:clamp(4rem,7vw,6rem)}
+.story .lead{margin:1.25rem 0}
+#story-title{scroll-margin-top:7rem}
+#values,#work,#why{scroll-margin-top:2rem}
+.steps{list-style:none;padding:0}
+.steps li{position:relative;padding:0 0 2.25rem 2.5rem}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:0;top:.3rem;width:1.15rem;height:1rem;background:var(--gold);clip-path:polygon(0 0,100% 0,68% 100%,32% 100%)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:.5rem;top:1.75rem;bottom:.2rem;width:2px;background:var(--line)}
+.steps p{margin-top:.5rem}
+.after{margin-top:1.25rem}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-top:2.75rem}
+.ways li{display:flex;flex-direction:column;background:#fff;border-radius:1.5rem;box-shadow:0 6px 28px #4a2b201c;padding:2.25rem 1.9rem 1.9rem}
+.ways h3{font-size:1.75rem}
+.ways p{margin:.75rem 0 1.75rem}
+.ways .more{margin:0;padding:.35rem 0;text-align:left;text-decoration:none}
+.ways p+.more{margin-top:auto}
+.ways .more:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem 3rem;margin-top:3.5rem;text-align:center}
+.reasons .icon{margin-inline:auto}
+.reasons h3{font-size:1.4rem;margin:1.25rem 0 .6rem}
+.reasons p{margin-inline:auto;max-width:21rem}
 
 /* Footer */
 .site-foot{background:var(--ink);color:#fff;padding-block:clamp(3rem,5vw,4.5rem) 6.5rem}
@@ -258,6 +292,7 @@ address{font-style:normal}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @media(min-width:105rem){.hero{min-height:min(54rem,calc(100svh - 7.5rem))}.hero .photo{width:108%}}
+@media(min-width:105rem){.who{min-height:36rem}.who .photo{width:100%;object-position:50% 16%}}
 @media(max-width:68rem){
   .menu{display:block}
   nav{display:none}
@@ -278,11 +313,15 @@ address{font-style:normal}
   .foot-links img{grid-column:1/-1}
   .feedback{gap:2.5rem}
   .services{--n:2}
+  .figures,.reasons{grid-template-columns:1fr 1fr}
+  .ways{gap:1.25rem}
+  .ways li{padding-inline:1.25rem}
+  .ways .more{font-size:.95rem}
 }
 @media(max-width:48rem){
   .util span{display:none}
   .logo img{width:190px}
-  .ready{grid-template-columns:minmax(0,1fr)}
+  .ready,.ways{grid-template-columns:minmax(0,1fr)}
   .consent{flex-direction:column;align-items:stretch}
   .feedback,.intro,.split,.contact,.service-head,.sector-head{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .hero{display:block;padding:0 0 1.5rem}
@@ -299,6 +338,10 @@ address{font-style:normal}
   .facts{gap:1rem}
   .sectors{--n:2;--gap:1rem}
   .insights{--n:1}
+  .figures,.reasons{grid-template-columns:1fr}
+  .reasons{gap:2.5rem}
+  .jump ul{flex-wrap:nowrap}
+  .jump a:not(.btn){padding-inline:.5rem;font-size:.92rem;white-space:nowrap}
   .chat-open{right:1rem;bottom:1rem}
   .chat-box{right:.75rem;left:.75rem;bottom:5.75rem;width:auto;height:min(34rem,calc(100dvh - 6.75rem))}
   .consent{left:.75rem;right:.75rem;bottom:.75rem;padding:1.25rem}
