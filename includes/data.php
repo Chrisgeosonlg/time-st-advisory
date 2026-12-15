@@ -7,8 +7,9 @@ $services = [
   ['performance-management', 'Performance management', 'Practical ways to set expectations, review progress and support improvement.', 'People do better work when they know what is expected. We help you set clear goals, hold fair reviews and deal with problems early.'],
   ['monthly-hr-reports', 'Monthly HR reports', 'A regular summary of HR matters to support management decisions.', 'Managers decide better with the facts in front of them. Each month you receive a clear picture of what is happening with your people.'],
 ];
+// Each industry uses the photo assets/img/<first value>.jpg
 $sectors = [
-  ['oil-and-gas', 'Oil and gas', 'Workforces spread across sites and shifts need clear records, clear policies and steady communication.', '<path d="M120 40h40l60 240h-34l-16-66h-60l-16 66H60z" fill="#4A2B20"/><path d="M127 92h26l9 38h-44zM111 158h58l7 28h-72z" fill="#E5A323"/><path d="M90 24h100v16H90z" fill="#4A2B20"/><path d="M226 212h48v68h-48zM0 280h280v8H0z" fill="#4A2B20"/>'],
-  ['construction', 'Construction', 'Teams grow and shrink with each project, so hiring, onboarding and payroll have to keep pace.', '<path d="M60 60h26v220H60zM10 60h240v20H10z" fill="#4A2B20"/><path d="M73 22l104 38H28z" fill="#4A2B20"/><path d="M188 80h6v44h-6z" fill="#4A2B20"/><path d="M164 124h54v44h-54z" fill="#E5A323"/><path d="M134 232h54v48h-54zM194 232h54v48h-54zM164 178h54v48h-54z" fill="#4A2B20"/><path d="M0 280h280v8H0z" fill="#4A2B20"/>'],
-  ['banking', 'Banking', 'Confidentiality, compliance and consistent performance matter in every role.', '<path d="M140 30l120 72H20z" fill="#4A2B20"/><circle cx="140" cy="76" r="14" fill="#E5A323"/><path d="M36 114h30v130H36zM95 114h30v130H95zM155 114h30v130h-30zM214 114h30v130h-30zM20 254h240v26H20zM0 280h280v8H0z" fill="#4A2B20"/>'],
+  ['oil-and-gas', 'Oil and gas', 'Workforces spread across sites and shifts need clear records, clear policies and steady communication.'],
+  ['construction', 'Construction', 'Teams grow and shrink with each project, so hiring, onboarding and payroll have to keep pace.'],
+  ['banking', 'Banking', 'Confidentiality, compliance and consistent performance matter in every role.'],
 ];

@@ -28,5 +28,5 @@ require 'includes/header.php'; ?>
 <section class="pad sand"><div class="wrap"><h2>HR support from hiring to reporting</h2>
 <ul class="services"><?php foreach ($services as $s): ?><li><a href="services.php#<?= $s[0] ?>"><h3><?= $s[1] ?></h3><p><?= $s[2] ?></p></a></li><?php endforeach ?></ul></div></section>
 <?php require 'includes/principles.php' ?>
-<section class="pad"><div class="wrap"><h2>Industries we know</h2><div class="sectors"><?php foreach ($sectors as $s): ?><a href="industries.php#<?= $s[0] ?>"><svg viewBox="0 0 280 288" aria-hidden="true"><?= $s[3] ?></svg><h3><?= $s[1] ?></h3></a><?php endforeach ?></div></div></section>
+<section class="pad"><div class="wrap"><h2>Industries we know</h2><div class="sectors"><?php foreach ($sectors as $s): ?><a href="industries.php#<?= $s[0] ?>"><img src="assets/img/<?= $s[0] ?>.jpg" alt="" loading="lazy"><h3><?= $s[1] ?></h3></a><?php endforeach ?></div></div></section>
 <?php require 'includes/cta.php'; require 'includes/footer.php';

@@ -114,10 +114,10 @@ dd{margin:0 0 1.5rem;font-size:1.2rem}
 .p1,.p2{text-align:right}
 .p1{grid-area:2/1}.p2{grid-area:1/1}.p3{grid-area:1/3}.p4{grid-area:2/3}
 .sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
-.sectors a{background:var(--sand);padding:3rem 2rem 1.75rem;text-decoration:none;border-radius:var(--r);transition:background .2s}
-.sectors a:hover{background:#EFE3D3}
-.sectors svg{width:62%;margin:0 auto 2.5rem}
-.sectors h3{font-size:1.6rem}
+.sectors a{background:#fff;text-decoration:none;border-radius:1.5rem;overflow:hidden;box-shadow:0 6px 28px #4a2b201c}
+.sectors a:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.25em}
+.sectors img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sectors h3{font-size:1.5rem;padding:1.4rem 1.6rem 1.7rem}
 .cta{background:var(--gold);padding-block:clamp(3rem,6vw,5rem)}
 .cta .wrap,.actions{display:flex;flex-wrap:wrap;align-items:center}
 .cta .wrap{gap:1.75rem 3rem;justify-content:space-between}
@@ -132,8 +132,7 @@ dd{margin:0 0 1.5rem;font-size:1.2rem}
 .details article:first-child,.industries article:first-child{border:0;padding-top:0}
 .details h2{font-size:2rem}
 .industries article{align-items:center}
-.industries article>div:first-child{background:var(--sand);border-radius:var(--r);padding:3rem}
-.industries svg{max-width:17rem;margin:auto}
+.industries img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:1.75rem}
 .industries p{margin-top:1rem}
 .quote{font-size:clamp(1.4rem,2.3vw,1.9rem);line-height:1.4;font-weight:500}
 .ticks li+li,.jobs li+li{margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid var(--line)}
@@ -189,8 +188,7 @@ address{font-style:normal}
   .principles>div{grid-area:auto;text-align:left}
   .principles .arch{grid-area:auto/1/auto/-1}
   .sectors{grid-template-columns:1fr}
-  .sectors a{display:grid;grid-template-columns:6rem 1fr;gap:1.5rem;align-items:center;padding:1.5rem}
-  .sectors svg{width:100%;margin:0}
+  .sectors img{aspect-ratio:16/9}
 }
 @media(max-width:34rem){
   .search,.services,.facts,.enquiry{grid-template-columns:minmax(0,1fr)}

@@ -25,7 +25,14 @@ Then open http://127.0.0.1:8099
 - Set `live` to `true` at launch so search engines can list the site
 - Add the recruitment portal and set `portal_url`
 
-## Photo credit
+## Photo credits
+
+All from Pexels, used under the Pexels License.
 
 `assets/img/hero.jpg`: photo 5398941 by kaboompics (Karola G) on Pexels, used under the Pexels License.
 https://www.pexels.com/photo/woman-in-green-blazer-smiling-while-talking-on-cellphone-5398941/
+
+- `intro.jpg`: photo 8547285 by Edmond Dantès, https://www.pexels.com/photo/a-man-sitting-between-two-women-in-an-office-8547285/
+- `oil-and-gas.jpg`: photo 37510660, https://www.pexels.com/photo/industrial-workers-on-offshore-oil-platform-37510660/
+- `construction.jpg`: photo 8487393 by Kindel Media, https://www.pexels.com/photo/women-in-yellow-hardhat-and-reflective-vest-8487393/
+- `banking.jpg`: photo 7821524, https://www.pexels.com/photo/a-man-sitting-at-the-table-7821524/
