@@ -1,7 +1,7 @@
 <form class="search" action="careers.php#vacancies" method="get" role="search">
   <label>Job title or keyword<input type="search" name="q" value="<?= e($q ?? '') ?>" maxlength="80"></label>
   <div class="place"><label for="where">Location</label>
-    <input type="text" id="where" name="where" value="<?= e($where ?? '') ?>" maxlength="80" autocomplete="off">
+    <div class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5C8 16.8 5 13.2 5 9.5a7 7 0 0 1 14 0c0 3.7-3 7.3-7 12z"/><circle cx="12" cy="9.5" r="2.2"/></svg><input type="text" id="where" placeholder="Region" name="where" value="<?= e($where ?? '') ?>" maxlength="80" autocomplete="off"></div>
     <ul id="regions" role="listbox" aria-label="Regions of Tanzania" hidden><?php foreach (require __DIR__ . '/regions.php' as $region => $towns): ?><li role="option" id="r-<?= strtolower(strtr($region, ' ', '-')) ?>" aria-selected="false" data-name="<?= $region ?>"><?= $region ?><small><?= $towns ?></small></li><?php endforeach ?></ul>
     <p class="sr" role="status"></p></div>
   <button class="btn">Search jobs</button>
