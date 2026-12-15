@@ -6,8 +6,12 @@ require 'includes/header.php'; ?>
 <li>Your message is sent to us by email. The website itself does not keep a copy.</li>
 <li>We use your details to answer your request.</li></ul></div></div></section>
 <section class="pad sand"><div class="wrap split"><h2>When you browse</h2><div><ul class="points">
-<li>This website does not use cookies or visitor tracking.</li>
 <li>The company that hosts the website may keep basic technical records, such as IP addresses, to run it safely.</li>
 <li>Links to other websites, such as research sources, follow those websites’ own privacy rules.</li></ul></div></div></section>
-<section class="pad"><div class="wrap split"><h2>Your details, your choice</h2><div><p class="lead">You can ask us what details we hold about you, or ask us to correct or delete them.</p><a class="link" href="contact.php">Contact us</a></div></div></section>
+<section class="pad" id="cookies"><div class="wrap split"><h2>Cookies</h2><div><ul class="points">
+<li>When you accept or decline, we save one cookie called cookie_choice. It remembers your answer for 180 days.</li>
+<li><?= $cfg['analytics_id'] ? 'If you accept, Google Analytics sets cookies that help us count visits and see which pages are useful.' : 'Optional cookies would help us count visits. We do not use any at the moment.' ?></li>
+<li>If you decline, the website works in the same way.</li>
+<li>You can change your answer at any time with “Cookie settings” at the bottom of every page.</li></ul></div></div></section>
+<section class="pad sand"><div class="wrap split"><h2>Your details, your choice</h2><div><p class="lead">You can ask us what details we hold about you, or ask us to correct or delete them.</p><a class="link" href="contact.php">Contact us</a></div></div></section>
 <?php require 'includes/footer.php';

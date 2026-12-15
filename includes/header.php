@@ -27,6 +27,7 @@ $nav = ['about.php' => 'About us', 'services.php' => 'Services', 'industries.php
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<?php require __DIR__ . '/consent.php' ?>
 <div class="util"><div class="wrap">
   <a href="careers.php">For job seekers</a><a href="services.php">For employers</a><span><?= e($cfg['office']) ?></span>
 </div></div>

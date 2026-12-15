@@ -206,6 +206,15 @@ p.mid{max-width:48rem;margin:1rem auto 0}
 .foot-links li a{display:inline-block;padding:.3rem 0}
 .foot-links address{font-style:normal;margin-top:.6rem}
 .foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.5rem;border-top:1px solid #ffffff59;margin-top:3rem;padding-top:1.75rem}
+.cookie-settings{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.cookie-settings:hover{text-decoration:underline}
+.consent{position:fixed;z-index:30;left:1.5rem;right:1.5rem;bottom:1.5rem;max-width:62rem;margin-inline:auto;display:flex;align-items:center;gap:1.25rem 3rem;background:#fff;border-radius:1.5rem;box-shadow:0 12px 48px #4a2b2059;padding:1.5rem 1.9rem}
+.consent[hidden],.cookie-settings[hidden]{display:none}
+.consent>div:first-child{flex:1}
+.consent h2{font-size:1.3rem}
+.consent h2:focus{outline:0}
+.consent p{margin-top:.4rem;font-size:1rem}
+.choice{display:flex;gap:.75rem;flex:none}
 .social{display:flex;gap:.75rem;margin-left:auto}
 .social a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff}
 .social a:hover{background:var(--gold)}
@@ -249,6 +258,7 @@ address{font-style:normal}
   .util span{display:none}
   .logo img{width:190px}
   .ready{grid-template-columns:minmax(0,1fr)}
+  .consent{flex-direction:column;align-items:stretch}
   .feedback,.intro,.split,.contact,.service-head,.sector-head{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .hero{display:block;padding:0 0 1.5rem}
   .hero .arch{position:static;width:62%;margin:2rem auto 0}
@@ -264,6 +274,8 @@ address{font-style:normal}
   .facts{gap:1rem}
   .sectors{--n:2;--gap:1rem}
   .insights{--n:1}
+  .consent{left:.75rem;right:.75rem;bottom:.75rem;padding:1.25rem}
+  .choice .btn{flex:1}
   .foot-top{grid-template-columns:1fr;gap:2rem}
   .sectors h3{font-size:1rem;padding:1rem .9rem .7rem}
   .more{font-size:.9rem;padding:0 .9rem 1rem}

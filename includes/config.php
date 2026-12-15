@@ -9,5 +9,6 @@ return [
   'linkedin'   => null,    // full page addresses, e.g. 'https://www.linkedin.com/company/...'; each one shows its icon in the footer
   'instagram'  => null,
   'facebook'   => null,
+  'analytics_id' => null,  // Google Analytics ID, e.g. 'G-...'; loads only for visitors who accept cookies
   'portal_url' => null,    // recruitment portal link, turns on the portal button on the Careers page
 ];

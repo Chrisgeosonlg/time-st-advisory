@@ -22,7 +22,7 @@ $social = [
   ] as [$head, $text, $link, $label]): ?><div><h2><?= $head ?></h2><p><?= $text ?></p><a class="pill" href="<?= $link ?>"><?= $label ?></a><?php if ($link === 'contact.php' && $cfg['email']): ?><a class="pill" href="mailto:<?= e($cfg['email']) ?>"><?= e($cfg['email']) ?></a><?php endif ?></div><?php endforeach ?></div>
   <div class="foot-links"><img src="assets/img/logo-on-dark.svg" alt="Time ST Advisory. People. Performance. Progress" width="300" height="41" loading="lazy">
     <?php foreach ($columns as $head => $links): ?><div><h3><?= $head ?></h3><ul><?php foreach ($links as $link => $label): ?><li><a href="<?= $link ?>"><?= $label ?></a></li><?php endforeach ?></ul><?php if ($head === 'Time ST Advisory'): ?><address><?= e($cfg['office']) ?><?php if ($cfg['phone']): ?><br><a href="tel:<?= e(preg_replace('/[^+\d]/', '', $cfg['phone'])) ?>"><?= e($cfg['phone']) ?></a><?php endif ?></address><?php endif ?></div><?php endforeach ?></div>
-  <div class="foot-end"><p>© <?= date('Y') ?> Time ST Advisory</p><a href="privacy.php">Privacy</a>
+  <div class="foot-end"><p>© <?= date('Y') ?> Time ST Advisory</p><a href="privacy.php">Privacy</a><button class="cookie-settings" type="button" hidden>Cookie settings</button>
     <?php if (array_filter(array_intersect_key($cfg, $social))): ?><ul class="social"><?php foreach ($social as $k => [$name, $icon]): if ($cfg[$k]): ?><li><a href="<?= e($cfg[$k]) ?>" aria-label="Time ST Advisory on <?= $name ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><?= $icon ?></svg></a></li><?php endif; endforeach ?></ul><?php endif ?></div>
 </div></footer>
 <script>
@@ -30,5 +30,6 @@ const b=document.querySelector('.menu'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
 document.addEventListener('keydown',k=>{if(k.key==='Escape'&&n.classList.contains('open')){b.click();b.focus()}});
 </script>
+<script src="assets/consent.js"></script>
 </body>
 </html>

@@ -14,7 +14,8 @@ Then open http://127.0.0.1:8099
 
 - `includes/config.php`: phone, email, office, social links, portal link and the search engine setting
 - `includes/data.php`: services and industries text
-- `privacy.php`: privacy page; update it if the website starts storing data or using cookies
+- `privacy.php`: privacy page; update it if the website starts storing data or using new cookies
+- `includes/consent.php`, `assets/consent.js`: cookie banner. Load anything that sets optional cookies from `consent.js`, never directly on a page
 - `includes/insights.php`: research summaries, each with its source
 - `includes/feedback.php`: customer feedback (real, approved comments only; hidden on the live site while empty)
 - `includes/jobs.php`: vacancies shown on the Careers page
