@@ -11,10 +11,12 @@ function arch($class = '') {
 }
 $here = basename($_SERVER['SCRIPT_NAME']);
 $nav = ['about.php' => 'About us', 'services.php' => 'Services', 'industries.php' => 'Industries', 'careers.php' => 'Careers', 'contact.php' => 'Contact'];
+// Every "see the jobs" link: the portal's live list once portal_url is set
+$openings = $cfg['portal_url'] ? "$cfg[portal_url]/jobs" : 'careers.php#vacancies';
 $menus = [
   'services.php' => array_combine(array_map(fn($s) => "$s[0].php", $services), array_column($services, 1)),
   'careers.php' => $cfg['portal_url']
-    ? ["$cfg[portal_url]/jobs" => 'Open roles', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] => 'Careers portal', "$cfg[portal_url]/login" => 'Sign in']
+    ? [$openings => 'Open roles', "$cfg[portal_url]/employers" => 'Post a job', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] => 'Careers portal', "$cfg[portal_url]/login" => 'Sign in']
     : ['careers.php#vacancies' => 'Vacancies', 'careers.php#prepare' => 'Prepare your application', 'careers.php#portal' => 'Careers portal'],
 ];
 ?>

@@ -18,7 +18,7 @@ $places = [
 ];
 $answers = [
   ['hello, hi, hey, good morning, good afternoon, good evening, habari, mambo, hujambo, salaam', 'Hello! Ask me about our services, industries or vacancies.', []],
-  ['job, jobs, vacancy, vacancies, career, work for, looking for work, apply, application, cv, kazi, ajira', 'You can search open roles and see how to prepare your application on our Careers page.', ['careers.php#vacancies' => 'See vacancies', 'careers.php#prepare' => 'Prepare to apply']],
+  ['job, jobs, vacancy, vacancies, career, work for, looking for work, apply, application, cv, kazi, ajira', 'You can search open roles and see how to prepare your application on our Careers page.', [$openings => 'See vacancies', 'careers.php#prepare' => 'Prepare to apply']],
   ['services, service, what do you do, what do you offer, offer, can you help, help me, huduma', 'We offer ' . count($services) . ' HR services, from recruitment to monthly reports. You can choose one or combine several.', ['services.php' => 'See all services']],
   ['industry, industries, sector, sectors', 'Our professional experience is in oil and gas, construction and banking, and we support employers in other industries too.', ['industries.php' => 'See industries']],
   ['price, prices, pricing, expensive, cheap, cost, costs, how much, fee, fees, charge, quote, quotation, bei, gharama', 'The cost depends on the service and the size of your team. Tell us what you need and we will send you a quote.', ['contact.php' => 'Request a quote']],
@@ -29,6 +29,7 @@ $answers = [
   ['research, insight, insights, labour market, statistics', 'We summarise trusted workplace research for employers in Tanzania.', ['insights.php' => 'See the research']],
   ['thanks, thank you, asante', 'You are welcome. Is there anything else you would like to know?', []],
 ];
+if ($cfg['portal_url']) $answers[] = ['post a job, post job, post jobs, advertise, advertise a job, job advert, publish a job, register employer, employer account, tangaza kazi', 'Employers can register on our careers portal, post openings and review applicants online. Our team approves each new employer and opening.', ["$cfg[portal_url]/employers" => 'Post a job', "$cfg[portal_url]/login" => 'Sign in']];
 foreach ($services as $s) $answers[] = [$words[$s[0]] . ', ' . strtolower($s[1]), "<strong>$s[1]</strong><br>$s[2]", ["$s[0].php" => 'Learn more', "contact.php?service=$s[0]" => 'Request a quote']];
 foreach ($sectors as $s) $answers[] = [$places[$s[0]], "<strong>$s[1]</strong><br>$s[2]", ["$s[0].php" => 'Learn more']];
 $reply = function (array $a, string $attr) { ?><template <?= $attr ?>><p><?= $a[1] ?></p><?php if ($a[2]): ?><p class="go"><?php foreach ($a[2] as $link => $label): ?><a href="<?= e($link) ?>"><?= $label ?></a><?php endforeach ?></p><?php endif ?></template>

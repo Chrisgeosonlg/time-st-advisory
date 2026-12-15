@@ -7,5 +7,6 @@ require __DIR__ . '/header.php'; ?>
 <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><?= $svc[4] ?></svg></div></section>
 <section class="pad"><div class="wrap split"><h2>How we help</h2><div><p class="lead"><?= $svc[3] ?></p>
 <h3 class="can">This can include</h3><ul class="points"><?php foreach ($svc[5] as $p): ?><li><?= $p ?></li><?php endforeach ?></ul></div></div></section>
+<?php if ($slug === 'recruitment-support') require __DIR__ . '/employers.php' ?>
 <section class="pad sand"><div class="wrap"><h2 class="mid">Our other services</h2><?php $skip = $slug; require __DIR__ . '/service-cards.php' ?></div></section>
 <?php require __DIR__ . '/cta.php'; require __DIR__ . '/footer.php';

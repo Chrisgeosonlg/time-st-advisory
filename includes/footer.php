@@ -2,8 +2,8 @@
 <?php
 $columns = [
   'Services' => ['services.php' => 'All services'] + array_combine(array_map(fn($s) => "$s[0].php", $services), array_column($services, 1)),
-  'For employers' => ['contact.php' => 'Request a quote', 'industries.php' => 'Industries', 'insights.php' => 'Research and insights'],
-  'For job seekers' => ['careers.php#vacancies' => 'Find a job', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] ?: 'careers.php#portal' => 'Careers portal'],
+  'For employers' => ($cfg['portal_url'] ? ["$cfg[portal_url]/employers" => 'Post a job'] : []) + ['contact.php' => 'Request a quote', 'industries.php' => 'Industries', 'insights.php' => 'Research and insights'],
+  'For job seekers' => [$openings => 'Find a job', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] ?: 'careers.php#portal' => 'Careers portal'],
   'Time ST Advisory' => ['about.php' => 'About us', 'contact.php' => 'Contact us'],
 ];
 // Social icons appear once their address is added in config.php
@@ -18,10 +18,10 @@ $social = [
     ['Our services', 'See how we can help you hire, pay and support your people.', 'services.php', 'Our HR services'],
     ['For employers', 'Tell us what you need and we will reply with a quote.', 'contact.php', 'Request a quote'],
     ['Our industries', 'HR support shaped around how your industry works.', 'industries.php', 'Our industries'],
-    ['Job seekers', 'Search our vacancies and get ready to apply.', 'careers.php', 'Find a job'],
-  ] as [$head, $text, $link, $label]): ?><div><h2><?= $head ?></h2><p><?= $text ?></p><a class="pill" href="<?= $link ?>"><?= $label ?></a><?php if ($link === 'contact.php' && $cfg['email']): ?><a class="pill" href="mailto:<?= e($cfg['email']) ?>"><?= e($cfg['email']) ?></a><?php endif ?></div><?php endforeach ?></div>
+    ['Job seekers', 'Search our vacancies and get ready to apply.', $openings, 'Find a job'],
+  ] as [$head, $text, $link, $label]): ?><div><h2><?= $head ?></h2><p><?= $text ?></p><a class="pill" href="<?= e($link) ?>"><?= $label ?></a><?php if ($link === 'contact.php' && $cfg['email']): ?><a class="pill" href="mailto:<?= e($cfg['email']) ?>"><?= e($cfg['email']) ?></a><?php endif ?></div><?php endforeach ?></div>
   <div class="foot-links"><img src="assets/img/logo-on-dark.svg" alt="Time ST Advisory. People. Performance. Progress" width="300" height="41" loading="lazy">
-    <?php foreach ($columns as $head => $links): ?><div><h3><?= $head ?></h3><ul><?php foreach ($links as $link => $label): ?><li><a href="<?= $link ?>"><?= $label ?></a></li><?php endforeach ?></ul><?php if ($head === 'Time ST Advisory'): ?><address><?= e($cfg['office']) ?><?php if ($cfg['phone']): ?><br><a href="tel:<?= e(preg_replace('/[^+\d]/', '', $cfg['phone'])) ?>"><?= e($cfg['phone']) ?></a><?php endif ?></address><?php endif ?></div><?php endforeach ?></div>
+    <?php foreach ($columns as $head => $links): ?><div><h3><?= $head ?></h3><ul><?php foreach ($links as $link => $label): ?><li><a href="<?= e($link) ?>"><?= $label ?></a></li><?php endforeach ?></ul><?php if ($head === 'Time ST Advisory'): ?><address><?= e($cfg['office']) ?><?php if ($cfg['phone']): ?><br><a href="tel:<?= e(preg_replace('/[^+\d]/', '', $cfg['phone'])) ?>"><?= e($cfg['phone']) ?></a><?php endif ?></address><?php endif ?></div><?php endforeach ?></div>
   <div class="foot-end"><p>© <?= date('Y') ?> Time ST Advisory</p><a href="privacy.php">Privacy</a><button class="cookie-settings" type="button" hidden>Cookie settings</button>
     <?php if (array_filter(array_intersect_key($cfg, $social))): ?><ul class="social"><?php foreach ($social as $k => [$name, $icon]): if ($cfg[$k]): ?><li><a href="<?= e($cfg[$k]) ?>" aria-label="Time ST Advisory on <?= $name ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><?= $icon ?></svg></a></li><?php endif; endforeach ?></ul><?php endif ?></div>
 </div></footer>
