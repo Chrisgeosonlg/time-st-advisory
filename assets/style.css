@@ -256,12 +256,9 @@ p+.actions{margin-top:1.5rem}
 .cvs .d{fill:var(--ink);stroke:none}.cvs .g{fill:var(--gold);stroke:none}.cvs .w{stroke:#ffffff99}.cvs .t{stroke:var(--ink);stroke-width:4}.cvs .y{stroke:var(--gold);stroke-width:3}
 
 /* Two ways into the portal, overlapping the foot of the hero */
-.hero.lift{padding-block:2.25rem 7rem}
+.hero.lift{min-height:0;padding-block:2.5rem 7.25rem}
 .lift .card{padding-block:2.25rem}
 .lift .card h2{margin-top:2rem}
-.lift .popular{margin-top:1.75rem}
-.search.joined{grid-template-columns:1.3fr 1fr}
-.joined .actions{grid-column:1/-1}
 .start{position:relative;z-index:1;margin-top:-4.75rem}
 .start .wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .start .wrap>div{display:flex;gap:1.5rem;background:#fff;border-radius:1.75rem;box-shadow:0 10px 36px #4a2b2030;padding:2rem 2.25rem 2.25rem}
@@ -389,7 +386,7 @@ address{font-style:normal}
   .principles .arch{grid-area:auto/1/auto/-1}
 }
 @media(max-width:34rem){
-  .search,.search.joined,.facts,.enquiry{grid-template-columns:minmax(0,1fr)}
+  .search,.facts,.enquiry{grid-template-columns:minmax(0,1fr)}
   .facts{gap:1rem}
   .sectors{--n:2;--gap:1rem}
   .insights{--n:1}
@@ -418,3 +415,6 @@ address{font-style:normal}
 
 /* The cookie banner has priority where the two would overlap */
 @media(max-width:78rem){.consent:not([hidden])~.chat{display:none}}
+/* Keep the face in the photo clear of the employer card on wide screens */
+@media(min-width:68.01rem){.lift.has-photo .photo{width:118%;object-position:0 33%}}
+@media(min-width:105rem){.hero.lift{min-height:min(37vw,54rem)}.lift.has-photo .photo{width:100%;object-position:0 24%}.lift .card{width:43rem}}

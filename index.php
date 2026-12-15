@@ -5,10 +5,9 @@ require 'includes/header.php'; ?>
   <?php if (is_file($photo)): ?><img class="photo" src="<?= $photo ?>" alt=""><?php else: echo arch('build'); endif ?>
   <div class="wrap"><div class="card">
     <h1>Looking for a job?</h1><p>Search the roles we are recruiting for and find your match.</p>
-    <?php $join = true; require 'includes/search.php' ?>
-    <h2>Looking to hire?</h2><p><?= $cfg['portal_url'] ? 'Post your own openings, or let us help you hire.' : 'We help you hire, pay, support and manage your people well.' ?></p>
-    <div class="actions"><?php if ($cfg['portal_url']): ?><a class="btn" href="<?= e($cfg['portal_url']) ?>/employers">Post a job</a><a class="btn line" href="contact.php">Request a quote</a><?php else: ?><a class="btn" href="contact.php">Request a quote</a><?php endif ?></div>
-    <div class="popular"><span>Popular links</span><ul><li><a href="services.php">HR services</a></li><li><a href="industries.php">Industries</a></li><li><a href="<?= e($openings) ?>">All vacancies</a></li><li><a href="about.php">About us</a></li></ul></div>
+    <?php require 'includes/search.php' ?>
+    <h2>Looking to hire?</h2><p>Let us help you find the right people.</p>
+    <a class="btn" href="contact.php">Request a quote</a>
   </div></div>
 </section>
 <?php require 'includes/start-cards.php' ?>
