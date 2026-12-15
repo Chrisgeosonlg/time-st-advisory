@@ -16,7 +16,7 @@ $openings = $cfg['portal_url'] ? "$cfg[portal_url]/jobs" : 'careers.php#vacancie
 $menus = [
   'services.php' => array_combine(array_map(fn($s) => "$s[0].php", $services), array_column($services, 1)),
   'careers.php' => $cfg['portal_url']
-    ? [$openings => 'Open roles', "$cfg[portal_url]/employers" => 'Post a job', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] => 'Careers portal', "$cfg[portal_url]/login" => 'Sign in']
+    ? [$openings => 'Open roles', "$cfg[portal_url]/employers" => 'Post a job', "$cfg[portal_url]/register" => 'Create an account', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] => 'Careers portal', "$cfg[portal_url]/login" => 'Sign in']
     : ['careers.php#vacancies' => 'Vacancies', 'careers.php#prepare' => 'Prepare your application', 'careers.php#portal' => 'Careers portal'],
 ];
 ?>

@@ -2,7 +2,7 @@
 <section class="pad ink post" id="post-a-job"><div class="wrap">
   <div><h2>Post your own job openings</h2>
     <p class="lead">Register your organisation on our careers portal, publish your openings and manage every applicant in one place.</p>
-    <div class="actions"><a class="btn gold" href="<?= e($cfg['portal_url']) ?>/employers">Post a job</a><a class="link" href="<?= e($cfg['portal_url']) ?>/login">Already registered? Sign in</a></div>
+    <div class="actions"><a class="btn gold" href="<?= e($cfg['portal_url']) ?>/employers">Register your organisation</a><a class="link" href="<?= e($cfg['portal_url']) ?>/login">Already registered? Sign in</a></div>
     <div class="opening" aria-hidden="true"><small>Example opening</small><b>Accountant</b><p>Dar es Salaam, full-time</p>
       <ul><li>Received</li><li>Under review</li><li class="now">Shortlisted</li><li>Interview</li><li>Hired</li></ul></div></div>
   <ol class="steps"><?php foreach ([

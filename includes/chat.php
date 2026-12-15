@@ -29,6 +29,7 @@ $answers = [
   ['research, insight, insights, labour market, statistics', 'We summarise trusted workplace research for employers in Tanzania.', ['insights.php' => 'See the research']],
   ['thanks, thank you, asante', 'You are welcome. Is there anything else you would like to know?', []],
 ];
+if ($cfg['portal_url']) $answers[] = ['update my cv, update cv, upload cv, upload my cv, change my cv, my cv, create account, create an account, sign up, register, certificates', 'Create an account on our careers portal to add your CV and certificates. You can update them at any time and use them for every application.', ["$cfg[portal_url]/register" => 'Create an account', "$cfg[portal_url]/me/profile" => 'Update my CV']];
 if ($cfg['portal_url']) $answers[] = ['post a job, post job, post jobs, advertise, advertise a job, job advert, publish a job, register employer, employer account, tangaza kazi', 'Employers can register on our careers portal, post openings and review applicants online. Our team approves each new employer and opening.', ["$cfg[portal_url]/employers" => 'Post a job', "$cfg[portal_url]/login" => 'Sign in']];
 foreach ($services as $s) $answers[] = [$words[$s[0]] . ', ' . strtolower($s[1]), "<strong>$s[1]</strong><br>$s[2]", ["$s[0].php" => 'Learn more', "contact.php?service=$s[0]" => 'Request a quote']];
 foreach ($sectors as $s) $answers[] = [$places[$s[0]], "<strong>$s[1]</strong><br>$s[2]", ["$s[0].php" => 'Learn more']];

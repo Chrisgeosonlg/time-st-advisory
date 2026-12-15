@@ -3,7 +3,7 @@
 $columns = [
   'Services' => ['services.php' => 'All services'] + array_combine(array_map(fn($s) => "$s[0].php", $services), array_column($services, 1)),
   'For employers' => ($cfg['portal_url'] ? ["$cfg[portal_url]/employers" => 'Post a job'] : []) + ['contact.php' => 'Request a quote', 'industries.php' => 'Industries', 'insights.php' => 'Research and insights'],
-  'For job seekers' => [$openings => 'Find a job', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] ?: 'careers.php#portal' => 'Careers portal'],
+  'For job seekers' => [$openings => 'Find a job'] + ($cfg['portal_url'] ? ["$cfg[portal_url]/register" => 'Create an account'] : []) + [ 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] ?: 'careers.php#portal' => 'Careers portal'],
   'Time ST Advisory' => ['about.php' => 'About us', 'contact.php' => 'Contact us'],
 ];
 // Social icons appear once their address is added in config.php

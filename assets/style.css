@@ -184,6 +184,7 @@ p.mid{text-wrap:balance;max-width:48rem;margin:1rem auto 0}
 .cta .wrap,.actions{display:flex;flex-wrap:wrap;align-items:center}
 .cta .wrap{gap:1.75rem 3rem;justify-content:space-between}
 .actions{gap:1.25rem 2rem}
+p+.actions{margin-top:1.5rem}
 .cta .link{text-decoration-color:currentColor;text-decoration-thickness:2px}
 .head{background:var(--sand);padding-block:clamp(3.5rem,7vw,6rem)}
 .head h1{max-width:20ch;font-size:clamp(2.2rem,4.4vw,3.75rem)}
@@ -240,13 +241,20 @@ p.mid{text-wrap:balance;max-width:48rem;margin:1rem auto 0}
 /* Employers post their own openings */
 .post .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem 6rem;align-items:center}
 .post .lead{margin:1.25rem 0 2rem}
-.post .steps li::after{background:#ffffff4d}
+.ink.post .steps li::after{background:#ffffff4d}
 .opening{background:#fff;color:var(--ink);border-radius:1.5rem;padding:1.5rem 1.75rem;margin-top:3rem}
 .opening b{display:block;font-weight:500;font-size:1.3rem;margin-top:.2rem}
 .opening ul{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-top:1.25rem;font-size:.85rem;line-height:1.3}
 .opening li{border-top:.4rem solid #4A2B2026;padding-top:.5rem}
 .opening li:nth-child(-n+3){border-color:var(--gold)}
 .opening .now{font-weight:500}
+@media(min-width:48.01rem){.flip .wrap{grid-template-columns:1fr 1.15fr}.flip .wrap>div{order:2}}
+.flip:not(.sand) .opening{background:var(--sand)}
+.opening .cvs{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:.9rem;font-size:.95rem;font-weight:500;text-align:center}
+.opening .cvs li{border:0;padding:0;display:block}
+.cvs svg{background:#fff;border-radius:.5rem;box-shadow:0 2px 14px #4a2b2033;margin-bottom:.6rem;fill:none;stroke:#4A2B2059;stroke-width:2}
+.cvs .d{fill:var(--ink);stroke:none}.cvs .g{fill:var(--gold);stroke:none}.cvs .w{stroke:#ffffff99}.cvs .t{stroke:var(--ink);stroke-width:4}.cvs .y{stroke:var(--gold);stroke-width:3}
+.join{margin-top:1.1rem}
 
 /* Footer */
 .site-foot{background:var(--ink);color:#fff;padding-block:clamp(3rem,5vw,4.5rem) 6.5rem}
