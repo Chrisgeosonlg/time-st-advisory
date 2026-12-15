@@ -1,5 +1,7 @@
 <?php
 $cfg = require __DIR__ . '/config.php';
+// config.local.php holds settings for one computer only and is never published
+if (is_file(__DIR__ . '/config.local.php') && !isset($_SERVER['HTTP_X_PUBLISH'])) $cfg = array_merge($cfg, require __DIR__ . '/config.local.php');
 require_once __DIR__ . '/data.php';
 function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 // The Keystone arch, inline so its stones can be styled and animated
@@ -9,6 +11,12 @@ function arch($class = '') {
 }
 $here = basename($_SERVER['SCRIPT_NAME']);
 $nav = ['about.php' => 'About us', 'services.php' => 'Services', 'industries.php' => 'Industries', 'careers.php' => 'Careers', 'contact.php' => 'Contact'];
+$menus = [
+  'services.php' => array_combine(array_map(fn($s) => "$s[0].php", $services), array_column($services, 1)),
+  'careers.php' => $cfg['portal_url']
+    ? ["$cfg[portal_url]/jobs" => 'Open roles', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] => 'Careers portal', "$cfg[portal_url]/login" => 'Sign in']
+    : ['careers.php#vacancies' => 'Vacancies', 'careers.php#prepare' => 'Prepare your application', 'careers.php#portal' => 'Careers portal'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,8 +45,8 @@ $nav = ['about.php' => 'About us', 'services.php' => 'Services', 'industries.php
   <nav id="nav" aria-label="Main">
     <ul>
     <?php foreach ($nav as $file => $label): ?>
-      <li><a href="<?= $file ?>"<?= $here === $file || ($file === 'services.php' && isset($slug)) || ($file === 'industries.php' && isset($industry)) ? ' aria-current="page"' : '' ?>><?= $label ?><?php if ($file === 'services.php'): ?><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><?php endif ?></a>
-      <?php if ($file === 'services.php'): ?><ul class="drop"><?php foreach ($services as $s): ?><li><a href="<?= $s[0] ?>.php"><?= $s[1] ?></a></li><?php endforeach ?></ul><?php endif ?></li>
+      <li><a href="<?= $file ?>"<?= $here === $file || ($file === 'services.php' && isset($slug)) || ($file === 'industries.php' && isset($industry)) ? ' aria-current="page"' : '' ?>><?= $label ?><?php if (isset($menus[$file])): ?><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><?php endif ?></a>
+      <?php if (isset($menus[$file])): ?><ul class="drop <?= $file === 'careers.php' ? 'keep' : '' ?>"><?php foreach ($menus[$file] as $link => $name): ?><li><a href="<?= e($link) ?>"><?= $name ?></a></li><?php endforeach ?></ul><?php endif ?></li>
     <?php endforeach ?>
     </ul>
     <a class="btn" href="contact.php">Request a quote</a>

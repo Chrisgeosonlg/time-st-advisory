@@ -3,7 +3,7 @@
 $columns = [
   'Services' => ['services.php' => 'All services'] + array_combine(array_map(fn($s) => "$s[0].php", $services), array_column($services, 1)),
   'For employers' => ['contact.php' => 'Request a quote', 'industries.php' => 'Industries', 'insights.php' => 'Research and insights'],
-  'For job seekers' => ['careers.php#vacancies' => 'Find a job', 'careers.php#prepare' => 'Prepare your application'],
+  'For job seekers' => ['careers.php#vacancies' => 'Find a job', 'careers.php#prepare' => 'Prepare your application', $cfg['portal_url'] ?: 'careers.php#portal' => 'Careers portal'],
   'Time ST Advisory' => ['about.php' => 'About us', 'contact.php' => 'Contact us'],
 ];
 // Social icons appear once their address is added in config.php
@@ -29,6 +29,7 @@ $social = [
 <script>
 const b=document.querySelector('.menu'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+n.addEventListener('click',k=>{if(k.target.closest('a')&&n.classList.contains('open'))b.click()});
 document.addEventListener('keydown',k=>{if(k.key==='Escape'&&n.classList.contains('open')){b.click();b.focus()}});
 </script>
 <script src="assets/consent.js"></script>

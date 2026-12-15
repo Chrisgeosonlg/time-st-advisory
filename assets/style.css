@@ -188,7 +188,7 @@ p.mid{text-wrap:balance;max-width:48rem;margin:1rem auto 0}
 .quote{font-size:clamp(1.4rem,2.3vw,1.9rem);line-height:1.4;font-weight:500}
 .ticks li+li,.jobs li+li{margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid var(--line)}
 .ticks p,.jobs p{margin-top:.4rem}
-#vacancies{scroll-margin-top:5rem}
+#vacancies,#prepare,#portal{scroll-margin-top:5rem}
 
 /* Who we are */
 @media(min-width:48.01rem){.who .photo{width:100%;object-position:50% 30%}.who .card{width:min(100%,30rem)}}
@@ -310,6 +310,8 @@ address{font-style:normal}
   nav>ul>li{border-bottom:1px solid #ffffff40}
   nav .btn{margin-top:1.25rem}
   .drop,.chev{display:none}
+  .drop.keep{display:block;position:static;width:auto;visibility:visible;opacity:1;background:none;color:inherit;box-shadow:none;padding:0 0 .6rem 1.1rem}
+  nav .drop.keep a{padding:.5rem 0;font-size:1rem}
   .card{width:min(100%,34rem)}
   .hero .arch{left:auto;right:-30%}
   .search{grid-template-columns:1fr 1fr}
