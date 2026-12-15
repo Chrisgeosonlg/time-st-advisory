@@ -36,3 +36,12 @@ https://www.pexels.com/photo/woman-in-green-blazer-smiling-while-talking-on-cell
 - `oil-and-gas.jpg`: photo 37510660, https://www.pexels.com/photo/industrial-workers-on-offshore-oil-platform-37510660/
 - `construction.jpg`: photo 8487393 by Kindel Media, https://www.pexels.com/photo/women-in-yellow-hardhat-and-reflective-vest-8487393/
 - `banking.jpg`: photo 7821524, https://www.pexels.com/photo/a-man-sitting-at-the-table-7821524/
+- `mining.jpg`: photo 5125104, https://www.pexels.com/photo/5125104/
+- `agriculture.jpg`: photo 20371811, https://www.pexels.com/photo/20371811/
+- `tourism-and-hospitality.jpg`: photo 39177624, https://www.pexels.com/photo/39177624/
+- `manufacturing.jpg`: photo 31212954, https://www.pexels.com/photo/31212954/
+- `transport-and-logistics.jpg`: photo 6169652, https://www.pexels.com/photo/6169652/
+- `telecoms-and-it.jpg`: photo 1181338, https://www.pexels.com/photo/1181338/
+- `healthcare.jpg`: photo 29941468, https://www.pexels.com/photo/29941468/
+- `education.jpg`: photo 5905956, https://www.pexels.com/photo/5905956/
+- `retail.jpg`: photo 8475204, https://www.pexels.com/photo/8475204/
