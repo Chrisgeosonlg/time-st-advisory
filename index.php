@@ -11,8 +11,20 @@ require 'includes/header.php'; ?>
     <div class="popular"><span>Popular links</span><ul><li><a href="services.php">HR services</a></li><li><a href="industries.php">Industries</a></li><li><a href="careers.php#vacancies">All vacancies</a></li><li><a href="about.php">About us</a></li></ul></div>
   </div></div>
 </section>
-<section class="pad"><div class="wrap split"><h2>People hold your organisation together.</h2>
-<div><p class="lead">Time ST Advisory is built on about eight years of professional HR experience, gained in oil and gas, construction and banking.</p><p>We bridge the gap between business goals and the people who deliver them, with sound judgement, confidentiality and a practical understanding of your business.</p><p><a class="link" href="about.php">More about us</a></p></div></div></section>
+<?php $photo = 'assets/img/intro.jpg'; // Add a photo with this name and it replaces the arch ?>
+<section class="pad"><div class="wrap">
+  <div class="intro"><div><h2>People hold your organisation together.</h2><p>We bridge the gap between business goals and the people who deliver them. Our support is practical, confidential and shaped around how your business works.</p><a class="link" href="about.php">More about us</a></div>
+  <div class="frame"><?php if (is_file($photo)): ?><img src="<?= $photo ?>" alt="" loading="lazy"><?php else: echo arch(); endif ?></div></div>
+  <h2 class="mid">What you can expect from us</h2>
+  <ul class="facts"><?php foreach ([
+    ['About 8 years', 'Professional HR experience'],
+    ['3 industries', 'Oil and gas, construction and banking'],
+    ['6 services', 'From recruitment to reporting'],
+    ['Every month', 'An HR report for your management'],
+    ['Confidential', 'Employee and company matters handled with discretion'],
+    ['Dar es Salaam', 'Where we are based'],
+  ] as [$big, $small]): ?><li><strong><?= $big ?></strong><?= $small ?></li><?php endforeach ?></ul>
+</div></section>
 <section class="pad sand"><div class="wrap"><h2>HR support from hiring to reporting</h2>
 <ul class="services"><?php foreach ($services as $s): ?><li><a href="services.php#<?= $s[0] ?>"><h3><?= $s[1] ?></h3><p><?= $s[2] ?></p></a></li><?php endforeach ?></ul></div></section>
 <?php require 'includes/principles.php' ?>
