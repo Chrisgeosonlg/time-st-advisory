@@ -191,13 +191,26 @@ p.mid{max-width:48rem;margin:1rem auto 0}
 #vacancies{scroll-margin-top:5rem}
 
 /* Footer */
-.site-foot{background:var(--ink);color:#fff;padding-block:3.5rem 2rem}
-.site-foot .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}
+.site-foot{background:var(--ink);color:#fff;padding-block:clamp(3rem,5vw,4.5rem) 2rem}
 .site-foot a{text-decoration:none}
 .site-foot a:hover{text-decoration:underline}
-.site-foot li a{display:inline-block;padding:.25rem 0}
+.foot-top{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem}
+.foot-top h2{font-size:1.5rem}
+.foot-top p{margin:.75rem 0 1.25rem;font-size:1rem}
+.site-foot .pill{display:table;max-width:100%;overflow-wrap:anywhere;border:1.5px solid #fff;border-radius:var(--pill);padding:.6rem 1.3rem;font-weight:500;line-height:1.3}
+.pill+.pill{margin-top:.75rem}
+.site-foot .pill:hover{background:#fff;color:var(--ink);text-decoration:none}
+.foot-links{display:grid;grid-template-columns:1.7fr 1.2fr 1.1fr 1.2fr 1fr;gap:2.5rem 2rem;margin-top:clamp(3rem,6vw,5rem)}
+.foot-links img{width:min(100%,17rem);height:auto}
+.foot-links h3{font-size:1rem;color:var(--gold);margin-bottom:.6rem}
+.foot-links li a{display:inline-block;padding:.3rem 0}
+.foot-links address{font-style:normal;margin-top:.6rem}
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.5rem;border-top:1px solid #ffffff59;margin-top:3rem;padding-top:1.75rem}
+.social{display:flex;gap:.75rem;margin-left:auto}
+.social a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff}
+.social a:hover{background:var(--gold)}
+.social svg{width:1.6rem;fill:var(--ink)}
 address{font-style:normal}
-.site-foot p{grid-column:1/-1;font-size:.9rem}
 
 /* The arch is built stone by stone, keystone last */
 @media(prefers-reduced-motion:no-preference){
@@ -226,6 +239,9 @@ address{font-style:normal}
   .search .btn{justify-self:start}
   .facts{grid-template-columns:1fr 1fr}
   .sectors{--n:3}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-links{grid-template-columns:1fr 1fr}
+  .foot-links img{grid-column:1/-1}
   .feedback{gap:2.5rem}
   .services{--n:2}
 }
@@ -233,7 +249,7 @@ address{font-style:normal}
   .util span{display:none}
   .logo img{width:190px}
   .ready{grid-template-columns:minmax(0,1fr)}
-  .feedback,.intro,.split,.contact,.service-head,.sector-head,.site-foot .wrap{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .feedback,.intro,.split,.contact,.service-head,.sector-head{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .hero{display:block;padding:0 0 1.5rem}
   .hero .arch{position:static;width:62%;margin:2rem auto 0}
   .hero .photo{position:static;width:100%;height:19rem;object-position:78% 20%;margin-bottom:-2.5rem}
@@ -248,6 +264,7 @@ address{font-style:normal}
   .facts{gap:1rem}
   .sectors{--n:2;--gap:1rem}
   .insights{--n:1}
+  .foot-top{grid-template-columns:1fr;gap:2rem}
   .sectors h3{font-size:1rem;padding:1rem .9rem .7rem}
   .more{font-size:.9rem;padding:0 .9rem 1rem}
   .insights h3{font-size:1.2rem;padding:1.2rem 1.3rem .6rem}
