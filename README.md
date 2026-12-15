@@ -24,3 +24,8 @@ Then open http://127.0.0.1:8099
 - Get the customer's approval of the text
 - Set `live` to `true` at launch so search engines can list the site
 - Add the recruitment portal and set `portal_url`
+
+## Photo credit
+
+`assets/img/hero.jpg`: photo 5398941 by kaboompics (Karola G) on Pexels, used under the Pexels License.
+https://www.pexels.com/photo/woman-in-green-blazer-smiling-while-talking-on-cellphone-5398941/

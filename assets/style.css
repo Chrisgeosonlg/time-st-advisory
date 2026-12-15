@@ -62,7 +62,7 @@ nav .drop a:hover{text-decoration:underline}
 
 /* Home: a card over a full-width picture */
 .hero{position:relative;overflow:hidden;background:#E8D9C5;min-height:min(48rem,calc(100svh - 7.5rem));display:grid;align-items:center;padding-block:3.5rem}
-.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 25%}
+.hero .photo{position:absolute;left:0;top:0;width:125%;max-width:none;height:100%;object-fit:cover;object-position:0 28%}
 .hero .arch{position:absolute;left:46%;bottom:-2px;width:68%}
 .hero .wrap{position:relative}
 .card{background:#fff;border-radius:1.75rem;padding:2.75rem;width:min(100%,47rem)}
@@ -151,6 +151,7 @@ address{font-style:normal}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+@media(min-width:105rem){.hero{min-height:min(54rem,calc(100svh - 7.5rem))}.hero .photo{width:108%}}
 @media(max-width:68rem){
   .menu{display:block}
   nav{display:none}
@@ -160,6 +161,7 @@ address{font-style:normal}
   nav>ul>li{border-bottom:1px solid #ffffff40}
   nav .btn{margin-top:1.25rem}
   .drop,.chev{display:none}
+  .card{width:min(100%,34rem)}
   .hero .arch{left:auto;right:-30%}
   .search{grid-template-columns:1fr 1fr}
   .search .btn{justify-self:start}
@@ -171,8 +173,8 @@ address{font-style:normal}
   .split,.contact,.details article,.industries article,.site-foot .wrap{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .hero{display:block;padding:0 0 1.5rem}
   .hero .arch{position:static;width:62%;margin:2rem auto 0}
-  .hero .photo{position:static;height:17rem;margin-bottom:-2.5rem}
-  .card{padding:1.75rem 1.4rem}
+  .hero .photo{position:static;width:100%;height:19rem;object-position:78% 20%;margin-bottom:-2.5rem}
+  .card{width:100%;padding:1.75rem 1.4rem}
   .hero .wrap{width:calc(100% - 2rem)}
   .principles{grid-template-columns:1fr 1fr;gap:2rem 1.5rem}
   .principles>div{grid-area:auto;text-align:left}
