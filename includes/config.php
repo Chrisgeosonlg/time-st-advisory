@@ -11,5 +11,5 @@ return [
   'instagram'  => null,
   'facebook'   => null,
   'analytics_id' => null,  // Google Analytics ID, e.g. 'G-...'; loads only for visitors who accept cookies
-  'portal_url' => null,    // recruitment portal link, turns on the portal button on the Careers page
+  'portal_url' => null,    // recruitment portal address without a final slash; job searches and the Careers page then lead to the portal
 ];
