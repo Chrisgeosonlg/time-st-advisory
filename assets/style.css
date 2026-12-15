@@ -160,6 +160,14 @@ dd{margin:0 0 1.5rem;font-size:1.2rem}
 .sample{font-weight:500;border:1.5px dashed;border-radius:var(--pill);padding:.5rem 1.2rem;display:inline-block}
 .sectors p{padding:0 1.3rem 1.1rem;font-size:1rem}
 .source{margin:1.5rem 0 1rem;font-size:1rem}
+.ready{display:grid;grid-template-columns:1.9fr 1fr;background:#fff;border-radius:1.75rem;box-shadow:0 6px 28px #4a2b201c}
+.ready>div{padding:clamp(1.75rem,3.5vw,3rem)}
+.ready p{margin:1.25rem 0 2rem;max-width:38rem}
+.ready .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+.why{background:var(--gold);border-radius:1.75rem}
+.why h3{font-size:1.5rem}
+.why li{display:flex;align-items:center;gap:1rem;margin-top:1.25rem;font-weight:500}
+.why .icon{flex:none;width:2rem;stroke-width:3.5}
 p.mid{max-width:48rem;margin:1rem auto 0}
 .sector-head{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem 5rem;align-items:center}
 .sector-head img,.sector-head .pic{aspect-ratio:3/2;border-radius:1.75rem}
@@ -224,6 +232,7 @@ address{font-style:normal}
 @media(max-width:48rem){
   .util span{display:none}
   .logo img{width:190px}
+  .ready{grid-template-columns:minmax(0,1fr)}
   .feedback,.intro,.split,.contact,.service-head,.sector-head,.site-foot .wrap{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .hero{display:block;padding:0 0 1.5rem}
   .hero .arch{position:static;width:62%;margin:2rem auto 0}
