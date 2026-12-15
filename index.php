@@ -28,4 +28,5 @@ require 'includes/header.php'; ?>
 <section class="pad sand"><div class="wrap"><h2 class="mid">HR support from hiring to reporting</h2><?php require 'includes/service-cards.php' ?></div></section>
 <?php require 'includes/principles.php' ?>
 <section class="pad"><div class="wrap"><h2 class="mid">Industries we support</h2><p class="lead mid">From mining and agriculture to tourism and banking, every industry manages people differently. We shape our HR support around how yours works.</p><?php require 'includes/sector-cards.php' ?></div></section>
+<?php require 'includes/feedback.php' ?>
 <?php require 'includes/cta.php'; require 'includes/footer.php';

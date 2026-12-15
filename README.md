@@ -14,6 +14,7 @@ Then open http://127.0.0.1:8099
 
 - `includes/config.php`: phone, email, office, portal link and the search engine setting
 - `includes/data.php`: services and industries text
+- `includes/feedback.php`: customer feedback (real, approved comments only; hidden on the live site while empty)
 - `includes/jobs.php`: vacancies shown on the Careers page
 - `assets/style.css`: all styling
 
